@@ -1,0 +1,3 @@
+__pycache__/
+data/*
+!data/SHA256SUMS_*.txt
