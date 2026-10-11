@@ -1,3 +1,5 @@
+> **Moved.** This work now lives in [lidar-ground-truth-audit/cc01_recovery](https://github.com/Armanasq/lidar-ground-truth-audit/tree/main/cc01_recovery), where it is the replication sequence of a per-scan audit of the Oxford Spires ground truth. This repository is archived.
+
 # Recovering the christ-church-01 ground truth of the Oxford Spires dataset
 
 **Problem.** On 2026-05-09 the maintainers removed `2024-03-18-christ-church-01/processed/trajectory/gt-tum.txt`
