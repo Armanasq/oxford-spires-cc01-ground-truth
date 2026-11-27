@@ -1,0 +1,12 @@
+[    31s] map @5 cm: 13927095 points
+[    42s] scans cc01 839, cc02 583
+[   125s] per-scan residuals done
+[   125s] V1 {'recovered_median_m': 0.03159297100338393, 'control_median_m': 0.02980858987033419, 'removed_median_m': 4.894137420204741, 'recovered_p95_m': 0.05624214975687208, 'control_p95_m': 0.05714768460621315, 'recovered_inlier10_median': 0.96625, 'control_inlier10_median': 0.9565, 'removed_inlier10_median': 0.005125, 'scans_with_pose': {'cc01': 830, 'cc02': 579}, 'pass': True}
+[   125s] V2 {'recovered_share_over_10cm': 0.0, 'control_share_over_10cm': 0.015544041450777202, 'pass': True}
+[   142s] V3 best shift 0.00499999999999997
+[   160s] map normals
+[   186s] V4 {'quarter': 1, 'scans': 208, 't_start': 0.0, 't_end': 196.59696435928345, 'correction_cm': 0.3083443287701197, 'correction_deg': 0.005942040487211727, 'fitness': 0.849896799303327, 'rmse_cm': 3.765576593216796}
+[   211s] V4 {'quarter': 2, 'scans': 208, 't_start': 197.59694862365723, 't_end': 400.4939923286438, 'correction_cm': 0.4786043161389979, 'correction_deg': 0.003983975177510604, 'fitness': 0.9183314206333393, 'rmse_cm': 3.878091203233126}
+[   236s] V4 {'quarter': 3, 'scans': 207, 't_start': 401.4939787387848, 't_end': 602.1910269260406, 'correction_cm': 0.5986452590396053, 'correction_deg': 0.007388102432425903, 'fitness': 0.9199347838020302, 'rmse_cm': 4.017861043036847}
+[   260s] V4 {'quarter': 4, 'scans': 207, 't_start': 603.0910131931305, 't_end': 790.4882793426514, 'correction_cm': 0.648049399472396, 'correction_deg': 0.013960774590894173, 'fitness': 0.9653771255556814, 'rmse_cm': 3.7583216684693728}
+[   260s] PASS

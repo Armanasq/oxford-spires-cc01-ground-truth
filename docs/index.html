@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxford Spires christ-church-01: recovered ground truth</title>
+<meta name="description" content="Recovering the withdrawn christ-church-01 ground truth of the Oxford Spires dataset as one rigid frame correction, with independent verification.">
+<style>
+:root{--bg:#fbfbfa;--fg:#1f2328;--muted:#5b6168;--line:#d8dadd;--accent:#1e8449;--bad:#c0392b;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--fg:#e6e7e9;--muted:#a3a8ae;--line:#33373c;--accent:#4cc27a;--bad:#e5735f;--card:#1c1f23}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 6px}
+h2{font-size:1.2rem;margin:40px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+p,li{max-width:76ch}
+.sub{color:var(--muted);margin:0 0 20px}
+a{color:var(--accent)}
+video,img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figure{margin:18px 0}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:6px;max-width:none}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 20px;font-size:.95rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:transparent;font-weight:600}
+td.ok{color:var(--accent);font-weight:600}
+blockquote{margin:12px 0;padding:6px 14px;border-left:3px solid var(--line);color:var(--muted)}
+code{font-size:.88em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Recovering the christ-church-01 ground truth of the Oxford Spires dataset</h1>
+<p class="sub">Arman Asgharpoor Golroudbari · 2026</p>
+<div class="links">
+  <a href="https://github.com/Armanasq/oxford-spires-cc01-ground-truth">Code and results</a>
+  <a href="https://github.com/Armanasq/oxford-spires-cc01-ground-truth/blob/main/results/cc01_gt-tum_recovered.txt">Recovered trajectory (TUM)</a>
+  <a href="https://github.com/ori-drs/oxford_spires_dataset/issues/55">Dataset issue #55</a>
+  <a href="https://github.com/Armanasq/lidar-ground-truth-audit">Follow-up: ground-truth audit</a>
+</div>
+
+<figure>
+  <video controls preload="metadata" playsinline poster="media/fig1_before_after.png">
+    <source src="media/cc01_withdrawn_vs_recovered.mp4" type="video/mp4">
+  </video>
+  <figcaption>Every scan of christ-church-01 placed on the public terrestrial-laser-scanner (TLS) map: by the withdrawn ground truth (left) and by the recovered one (right). Scan points are green within 10 cm of the map and red beyond 40 cm.</figcaption>
+</figure>
+
+<h2>The problem</h2>
+<p>Oxford Spires gives each LiDAR sequence a ground-truth trajectory obtained by registering every scan to a TLS map. In issue #55 the ground truth of <code>2024-03-18-christ-church-01</code> was reported as displaced by a large translation and rotation. On 9 May 2026 the maintainers removed it:</p>
+<blockquote>"it was generated with an old version of the ground truth map which is a different coordinate frame than the public one [...] This will be updated later after I implement a new ground truth pipeline."</blockquote>
+<p>Since then the sequence (794 s, 925 m) has had no usable ground truth.</p>
+
+<h2>What the cause is</h2>
+<p>If only the map frame changed, the withdrawn trajectory is correct up to one rigid transform. Each alternative cause predicts something different, so each was tested against a control: christ-church-02, a sequence with an accepted ground truth, processed by the same code against the same map.</p>
+<div class="wrap"><table>
+<tr><th>possible cause</th><th>prediction</th><th>observed</th></tr>
+<tr><td>frame change only</td><td>one rigid transform fits the whole sequence</td><td class="ok">yes: 3.16 cm residual vs 2.98 cm in the control</td></tr>
+<tr><td>two levelled surveys with different origins</td><td>rotation about the vertical plus a translation</td><td class="ok">yes: 59.01° yaw, roll and pitch &lt; 0.04°, 32 m offset</td></tr>
+<tr><td>drift, or a non-rigid map change</td><td>different corrections along the sequence</td><td class="ok">no: each quarter needs 0.3–0.7 cm, &lt; 0.015°</td></tr>
+<tr><td>timestamp offset</td><td>residual minimised at a non-zero shift</td><td class="ok">no: minimum at +5 ms</td></tr>
+<tr><td>trajectory itself wrong</td><td>disagreement with the released SLAM trajectory</td><td class="ok">no: 5.9 cm ATE after alignment</td></tr>
+</table></div>
+<p>The trajectory was right; it was expressed in the wrong frame.</p>
+<figure><img src="media/fig1_before_after.png" alt="Scans placed by the withdrawn and the recovered ground truth on the TLS map">
+<figcaption>Left: the withdrawn file used as published. Right: after the correction <code>T_fix</code>. The remaining red points on the right (2.6 % of points) are ground that the TLS survey did not capture, not pose errors.</figcaption></figure>
+
+<h2>Verification</h2>
+<p>The recovery itself passed three pre-registered tests. The published file was then checked again on every scan, by a script that does not refit anything, and once more by a separate per-scan registration audit.</p>
+<div class="wrap"><table>
+<tr><th>test</th><th>christ-church-01, recovered</th><th>control</th><th>rule</th><th></th></tr>
+<tr><td>median / 95th-percentile residual, all scans</td><td>3.16 / 5.62 cm (withdrawn: 4.89 m)</td><td>2.98 / 5.71 cm</td><td>≤ 1.5× control</td><td class="ok">pass</td></tr>
+<tr><td>scans with median residual &gt; 10 cm</td><td>0 %</td><td>1.6 %</td><td>≤ control + 1 pt</td><td class="ok">pass</td></tr>
+<tr><td>best time shift</td><td>+5 ms</td><td>–</td><td>within ±10 ms</td><td class="ok">pass</td></tr>
+<tr><td>correction per quarter</td><td>0.31–0.65 cm, ≤ 0.014°</td><td>–</td><td>≤ 2 cm, 0.05°</td><td class="ok">pass</td></tr>
+<tr><td>transform from first vs second half</td><td>0.80 cm, 0.012°</td><td>–</td><td>≤ 2 cm, 0.05°</td><td class="ok">pass</td></tr>
+<tr><td>audit: pose distance from its map optimum</td><td>1.36 cm</td><td>1.66 cm (keble-college-02: 1.67 cm)</td><td>–</td><td></td></tr>
+</table></div>
+<figure><img src="media/fig2_residual_vs_time.png" alt="Per-scan residual over time"><figcaption>Per-scan median distance to the TLS map over the whole recording.</figcaption></figure>
+<div class="grid">
+<figure><img src="media/fig3_residual_cdf.png" alt="Distribution of per-scan residuals"><figcaption>Distribution of per-scan residuals.</figcaption></figure>
+<figure><img src="media/fig5_independent_audit.png" alt="Independent audit"><figcaption>Independent audit: the recovered poses are as close to the map optimum as the official ones.</figcaption></figure>
+</div>
+<figure><img src="media/fig4_timing_rigidity.png" alt="Timing and rigidity tests"><figcaption>Left: residual against an applied time shift. Right: correction each quarter of the sequence needs.</figcaption></figure>
+
+<h2>Using it</h2>
+<p><a href="https://github.com/Armanasq/oxford-spires-cc01-ground-truth/blob/main/results/cc01_gt-tum_recovered.txt"><code>cc01_gt-tum_recovered.txt</code></a> holds 15 789 poses in TUM format, base → public TLS map frame, with the original timestamps. It can replace <code>processed/trajectory/gt-tum.txt</code> for this sequence. It is not an official release: it should be replaced by the maintainers' new pipeline, which it can then check independently. Derived from the Oxford Spires dataset (CC BY-NC-SA 4.0); please cite Tao et al., IJRR 2025.</p>
+
+<h2>Beyond one file</h2>
+<p>Map-registered ground truth is common in LiDAR and visual SLAM benchmarks, and its accuracy is usually stated rather than measured. The follow-up, <a href="https://github.com/Armanasq/lidar-ground-truth-audit">lidar-ground-truth-audit</a>, measures it per pose from the released data alone, on three Oxford Spires sequences at two sites.</p>
+</main>
+</body>
+</html>
