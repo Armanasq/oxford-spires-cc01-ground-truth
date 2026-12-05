@@ -168,17 +168,28 @@ data alone. [lidar-ground-truth-audit](https://github.com/Armanasq/lidar-ground-
 follow-up on three Oxford Spires sequences at two sites (1 740 scans). It finds the released poses 1.4–1.7 cm from their
 own registration optimum, with a small vertical offset of the same sign on every sequence.
 
-## License and citation
+## License
 
 Code: MIT ([LICENSE](LICENSE)). `results/cc01_gt-tum_recovered.txt` is derived from the Oxford Spires dataset and is
 shared under its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Please cite the dataset:
 Y. Tao et al., "The Oxford Spires Dataset," *International Journal of Robotics Research*, 2025 (arXiv:2411.10546).
 
+## Author and maintainer
+
+**Arman Asgharpoor Golroudbari**
+
+[ORCID](https://orcid.org/0000-0001-6271-4533) · [Google Scholar](https://scholar.google.com/citations?user=IlAgF9UAAAAJ) · [Academic website](https://armanasq.github.io/) · [GitHub](https://github.com/Armanasq) · [Academic email](mailto:A.Asgharpoor@ut.ac.ir)
+
+## Citation
+
+Cite this repository for the independent trajectory recovery and verification, not as the official Oxford Spires release. Cite the original Oxford Spires dataset separately and observe its data licence. Machine-readable citation metadata: [CITATION.cff](CITATION.cff).
+
 ```bibtex
 @misc{asgharpoor2026spirescc01,
   author = {Asgharpoor Golroudbari, Arman},
-  title  = {Recovering the christ-church-01 ground truth of the Oxford Spires dataset},
-  year   = {2026},
-  howpublished = {\url{https://github.com/Armanasq/oxford-spires-cc01-ground-truth}}
+  title = {{Recovering the christ-church-01 ground truth of the Oxford Spires dataset}},
+  year = {2026},
+  url = {https://github.com/Armanasq/oxford-spires-cc01-ground-truth},
+  note = {Research repository; specify the revision used}
 }
 ```
