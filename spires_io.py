@@ -10,13 +10,36 @@ CACHE = Path(__file__).parent / "cache"
 
 def tum(p):
     """TUM file -> (timestamps, N x 4 x 4 poses, base -> map)."""
-    x = np.loadtxt(p, comments="#"); T = np.tile(np.eye(4), (len(x), 1, 1))
-    T[:, :3, :3] = Rotation.from_quat(x[:, 4:8]).as_matrix(); T[:, :3, 3] = x[:, 1:4]
+    x = np.loadtxt(p, comments="#", ndmin=2)
+    if not x.size or x.shape[1] != 8:
+        raise ValueError(f"{p}: expected at least one pose with 8 TUM fields")
+    if not np.isfinite(x).all():
+        raise ValueError(f"{p}: pose fields must be finite")
+    if np.any(np.diff(x[:, 0]) <= 0):
+        raise ValueError(f"{p}: timestamps must be strictly increasing")
+    if np.any(np.linalg.norm(x[:, 4:8], axis=1) == 0):
+        raise ValueError(f"{p}: zero quaternion")
+    T = np.tile(np.eye(4), (len(x), 1, 1))
+    T[:, :3, :3] = Rotation.from_quat(x[:, 4:8]).as_matrix()
+    T[:, :3, 3] = x[:, 1:4]
     return x[:, 0], T
 
 
 def interp(ts, T, tq, max_gap=0.06):
     """Pose at query times (slerp / lerp); NaN where the trajectory has a gap > max_gap or tq is outside it."""
+    ts = np.asarray(ts, dtype=float)
+    T = np.asarray(T, dtype=float)
+    tq = np.asarray(tq, dtype=float)
+    if ts.ndim != 1 or len(ts) == 0 or T.shape != (len(ts), 4, 4) or tq.ndim != 1:
+        raise ValueError("expected timestamps (N,), poses (N, 4, 4), queries (M,)")
+    if not np.isfinite(ts).all() or np.any(np.diff(ts) <= 0):
+        raise ValueError("timestamps must be finite and strictly increasing")
+    if not np.isfinite(max_gap) or max_gap <= 0:
+        raise ValueError("max_gap must be finite and positive")
+    if len(ts) == 1:
+        out = np.full((len(tq), 4, 4), np.nan)
+        out[tq == ts[0]] = T[0]
+        return out
     j = np.clip(np.searchsorted(ts, tq), 1, len(ts) - 1)
     ok = (tq >= ts[0]) & (tq <= ts[-1]) & (ts[j] - ts[j - 1] <= max_gap)
     out = np.full((len(tq), 4, 4), np.nan)

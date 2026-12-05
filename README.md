@@ -136,6 +136,12 @@ it is a working ground truth, and once the new one lands it gives that pipeline 
 - A smooth non-rigid difference between the old and new maps smaller than about 1 cm would not be detected.
 - The 9 scans that fall in gaps longer than 60 ms in the old file are not repaired.
 
+## Trajectory I/O checks
+
+The shared TUM reader expects eight numeric fields per row, scalar-last quaternion order and strictly increasing timestamps. Poses map the base frame into the public map frame. Interpolation retains the original gap exclusion and does not extrapolate; a single-pose trajectory is only defined at its recorded timestamp.
+
+Run `python -m unittest discover -s tests -v` with NumPy and SciPy installed to check the reader and interpolation using synthetic trajectories. These checks require no Oxford Spires download and do not reproduce the registration or the released validation figures.
+
 ## Reproduce
 
 Inputs go in `data/` (not committed); sources and SHA256 are listed in `data/SHA256SUMS_*.txt`. The large files come
