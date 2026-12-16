@@ -17,3 +17,25 @@ preferred-citation:
       orcid: "https://orcid.org/0000-0001-6271-4533"
   year: 2026
   url: "https://github.com/Armanasq/oxford-spires-cc01-ground-truth"
+references:
+  - type: article
+    title: "The Oxford Spires Dataset: Benchmarking Large-Scale LiDAR-Visual Localisation, Reconstruction and Radiance Field Methods"
+    authors:
+      - family-names: "Tao"
+        given-names: "Yifu"
+      - family-names: "Muñoz-Bañón"
+        given-names: "Miguel Ángel"
+      - family-names: "Zhang"
+        given-names: "Lintong"
+      - family-names: "Wang"
+        given-names: "Jiahao"
+      - family-names: "Fu"
+        given-names: "Lanke Frank Tarimo"
+      - family-names: "Fallon"
+        given-names: "Maurice"
+    journal: "International Journal of Robotics Research"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2411.10546"
+    url: "https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/"

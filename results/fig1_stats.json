@@ -1,0 +1,9 @@
+{
+ "points": 112000,
+ "scans": 140,
+ "red_share": 0.025160714285714286,
+ "red_points": 2818,
+ "red_no_map_point_within_30cm_xy": 0.8938963804116394,
+ "red_more_than_1m_below_sensor": 0.8342796309439319,
+ "definition": "red: 3D distance to the 5 cm map >= 40 cm; xy test: no map point (any height) within 30 cm horizontally; sensor height: base-frame origin of the scan's pose"
+}

@@ -12,8 +12,10 @@ from spires_io import D, tum, interp, scans, tf, map_points
 
 ap = argparse.ArgumentParser(); ap.add_argument("--audit", default=""); ap.add_argument("--no-video", action="store_true"); a = ap.parse_args()
 HERE = Path(__file__).parent; FIG = HERE / "figs"; FIG.mkdir(exist_ok=True); MED = HERE / "docs" / "media"; MED.mkdir(parents=True, exist_ok=True)
-V = json.load(open(HERE / "results" / "verify.json")); R = json.load(open(HERE / "results" / "recover_gt.json"))
+V = json.loads(Path(HERE / "results" / "verify.json").read_text()); R = json.loads(Path(HERE / "results" / "recover_gt.json").read_text())
 T_fix = np.array(R["T_fix"])
+assert R["inputs"]["cloud_frame_chosen"] == "base", "figures assume base-frame clouds"
+assert all(R["verdict"].values()), f"recover_gt.json is refuted: {R['verdict']}"
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 110})
 C_OLD, C_NEW, C_CTL = "#c0392b", "#1e8449", "#7f8c8d"
 
@@ -39,8 +41,17 @@ fig, ax = plt.subplots(1, 2, figsize=(13, 6.2), sharex=True, sharey=True)
 for j, (P, title, c) in enumerate([(P_old, "Withdrawn ground truth used as published (old map frame)", C_OLD),
                                    (P_rec, "Recovered ground truth  =  T_fix · withdrawn", C_NEW)]):
     ax[j].imshow(RAST, extent=EXT, origin="lower", cmap=GRAY, interpolation="nearest")
-    pts = np.concatenate([tf(sub(sc1[k][1], 800, k), P[k]) for k in np.nonzero(ok)[0][::6]])
+    ks = np.nonzero(ok)[0][::6]; pts = [tf(sub(sc1[k][1], 800, k), P[k]) for k in ks]
+    zs = np.concatenate([np.full(len(x), P[k][2, 3]) for k, x in zip(ks, pts)]); pts = np.concatenate(pts)
     d = kd.query(pts, workers=-1)[0]
+    if j == 1:  # the caption's numbers for the remaining red points (>= 40 cm from the map) of the recovered panel
+        red = d >= 0.40; kd2 = cKDTree(M[:, :2]); hn = kd2.query(pts[red, :2], distance_upper_bound=0.30, workers=-1)[0]
+        (HERE / "results" / "fig1_stats.json").write_text(json.dumps(dict(points=int(len(d)), scans=int(len(ks)), red_share=float(red.mean()), red_points=int(red.sum()),
+                       red_no_map_point_within_30cm_xy=float(np.isinf(hn).mean()),
+                       red_more_than_1m_below_sensor=float((pts[red, 2] < zs[red] - 1.0).mean()),
+                       definition="red: 3D distance to the 5 cm map >= 40 cm; xy test: no map point (any height) within 30 cm "
+                                  "horizontally; sensor height: base-frame origin of the scan's pose"),
+                  indent=1))
     ax[j].scatter(pts[:, 0], pts[:, 1], s=0.15, c=np.clip(d / 0.4, 0, 1), cmap=DCMAP, vmin=0, vmax=1, rasterized=True)
     ax[j].plot(P[ok, 0, 3], P[ok, 1, 3], color=c, lw=1.4)
     ax[j].set_title(title, fontsize=10.5); ax[j].set_aspect("equal"); ax[j].set_xlabel("x in the public TLS map frame (m)")
@@ -95,7 +106,7 @@ fig.tight_layout(); fig.savefig(FIG / "fig4_timing_rigidity.png", dpi=150); plt.
 
 # ---- Figure 5: independent per-scan audit (lidar-ground-truth-audit)
 if a.audit:
-    S = {k: json.load(open(Path(a.audit) / f"summary_{k}.json")) for k in ("cc01", "cc02", "kb02")}
+    S = {k: json.loads(Path(Path(a.audit) / f"summary_{k}.json").read_text()) for k in ("cc01", "cc02", "kb02")}
     lab = {"cc01": "christ-church-01\nrecovered", "cc02": "christ-church-02\nofficial", "kb02": "keble-college-02\nofficial"}
     fig, ax = plt.subplots(1, 2, figsize=(9.5, 3.4))
     ks = list(S); col = [C_NEW, C_CTL, C_CTL]
@@ -103,7 +114,7 @@ if a.audit:
     ax[0].set_ylabel("median distance of the released pose\nfrom its own map-registration optimum (cm)", fontsize=8.5)
     ax[1].bar(range(3), [100 * S[k]["prereg"]["frac_holdout_better_mine"] for k in ks], color=col); ax[1].set_xticks(range(3), [lab[k] for k in ks], fontsize=8.5)
     ax[1].set_ylim(80, 100); ax[1].set_ylabel("% scans where the audit pose fits\nheld-out points better", fontsize=8.5)
-    fig.tight_layout(); fig.savefig(FIG / "fig5_independent_audit.png", dpi=150); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "fig5_audit.png", dpi=150); plt.close(fig)
 
 if a.no_video:
     [shutil.copy(f, MED / f.name) for f in FIG.glob("fig*.png")]; raise SystemExit(0)

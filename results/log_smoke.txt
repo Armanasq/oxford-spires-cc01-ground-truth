@@ -1,0 +1,23 @@
+/home/arman/.venv/lib/python3.10/site-packages/jupyter_client/connect.py:22: DeprecationWarning: Jupyter is migrating its paths to use standard platformdirs
+given by the platformdirs library.  To remove this warning and
+see the appropriate new directories, set the environment variable
+`JUPYTER_PLATFORM_DIRS=1` and then run `jupyter --paths`.
+The use of platformdirs will be the default in `jupyter_core` v6
+  from jupyter_core.paths import jupyter_data_dir, jupyter_runtime_dir, secure_write
+/home/arman/.venv/lib/python3.10/site-packages/dash/_jupyter.py:30: DeprecationWarning: The `ipykernel.comm.Comm` class has been deprecated. Please use the `comm` module instead.For creating comms, use the function `from comm import create_comm`.
+  _dash_comm = Comm(target_name="dash")
+environment: Python 3.10.12, NumPy 1.26.4, SciPy 1.15.3, Open3D 0.19.0, Matplotlib 3.8.1
+PASS S1 input hashes: all match
+PASS S2 map bytes: 2735906782 B = 214 + 113996107 x 24
+PASS S3 withdrawn GT rows: 15789 lines, 15789 poses
+PASS S4 cc01 clouds: 839 clouds, 839 SLAM poses, 6 clouds byte-exact
+PASS S4 cc02 clouds: 583 clouds, 583 SLAM poses, 6 clouds byte-exact
+PASS S2b map voxelised once: 17191146 points at 5 cm
+PASS S5 cc02 accepted GT on map: 2.84 cm over 12 scans
+PASS S5 cc01 withdrawn GT off map: 4.84 m over 12 scans
+PASS S6 recovered == T_fix @ T_old: max 5.0e-10 m, 1.9e-12 rad
+PASS S6 cc01 recovered GT on map: 2.99 cm over 12 scans
+PASS S7 recover_gt.py: exit 0, warnings []; tail: ['[   696s] recovered trajectory written']
+PASS S7 smoke T_fix yaw: 59.0090 deg
+PASS S7 verify_fix.py: exit 0, warnings []; tail: ['[   343s] PASS']
+SMOKE TEST PASS

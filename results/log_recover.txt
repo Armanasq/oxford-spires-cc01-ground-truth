@@ -1,23 +1,31 @@
-[     0s] loading map
-[     3s] cc02: 117/583 scans
-[     6s] cc01: 168/839 scans
-[    29s] map 113996107 pts, bbox [-157.5 -179.1   -7.3] .. [ 81.7 103.   84.8]; cc02 GT bbox [-143.8 -119.   -40.7]..[ 38.8 104.7  45.7]; cc01 OLD GT bbox [-105.   -51.    -4.5]..[-4.6 50.2 -3.5]
-[    82s] map @5cm: 13927095 pts
-[   143s] control cc02, clouds in base frame: median scan residual 0.029 m, inliers<10cm 0.96
-[   147s] control cc02, clouds in lidar frame: median scan residual 1.428 m, inliers<10cm 0.04
-[   147s] cloud frame chosen on control: base
-[   192s] cc02 accepted GT: median 0.030 m | cc01 OLD GT: median 4.892 m; cc01 scans without GT pose: 4
-[   791s]   global RANSAC fitness 0.941 rmse 0.194
-[   791s]   ICP v=0.3 dmax=2.0: fitness 0.964 rmse 0.2763
-[   792s]   ICP v=0.3 dmax=0.8: fitness 0.936 rmse 0.1559
-[   822s]   ICP v=0.1 dmax=0.3: fitness 0.951 rmse 0.0569
-[   862s]   ICP v=0.05 dmax=0.12: fitness 0.921 rmse 0.0408
-[   864s]   ICP v=0.3 dmax=2.0: fitness 0.965 rmse 0.2619
-[   865s]   ICP v=0.3 dmax=0.8: fitness 0.940 rmse 0.1561
-[   890s]   ICP v=0.1 dmax=0.3: fitness 0.943 rmse 0.0582
-[   916s]   ICP v=0.05 dmax=0.12: fitness 0.900 rmse 0.0403
-[   918s]   ICP v=0.3 dmax=2.0: fitness 0.983 rmse 0.2180
-[   919s]   ICP v=0.3 dmax=0.8: fitness 0.969 rmse 0.1398
-[   941s]   ICP v=0.1 dmax=0.3: fitness 0.977 rmse 0.0517
-[   965s]   ICP v=0.05 dmax=0.12: fitness 0.955 rmse 0.0410
-[  3105s] {"cc02_accepted": {"median": 0.029907403872208596, "p90": 0.04495707097652623, "inlier10": 0.95775}, "cc01_old": {"median": 4.892071949504013, "p90": 8.297477453759514, "inlier10": 0.004875}, "cc01_recovered": {"median": 0.03160096598391092, "p90": 0.04939161342688199, "inlier10": 0.966125}} {"dtrans_m": 0.00795009897116801, "drot_deg": 0.012399409767168152} {"cc02_median_m": 0.06284522768129817, "cc02_median_deg": 0.07735749245524462, "cc01_median_m": 0.05579798210418692, "cc01_median_deg": 0.06769153218797741, "cc02_p90_m": 0.12378979253192712, "cc01_p90_m": 0.12737708615292148} {"R1": true, "R2": true, "R3": true}
+[     0s] loading
+[     1s] cc02: 117/583 scans
+[     3s] cc01: 168/839 scans
+[     3s] map @5cm: 17191146 pts
+[    33s] control cc02, clouds in base frame: median scan residual 0.028 m, inliers<10cm 0.97
+[    35s] control cc02, clouds in lidar frame: median scan residual 1.428 m, inliers<10cm 0.04
+[    35s] cloud frame chosen on control: base
+[    66s] cc02 accepted GT: median 0.028 m | cc01 OLD GT: median 4.892 m; cc01 scans without GT pose: 2
+[   339s]   global RANSAC fitness 0.939 rmse 0.240
+[   340s]   ICP v=0.3 dmax=2.0: fitness 0.964 rmse 0.2771
+[   340s]   ICP v=0.3 dmax=0.8: fitness 0.936 rmse 0.1557
+[   360s]   ICP v=0.1 dmax=0.3: fitness 0.951 rmse 0.0562
+[   384s]   ICP v=0.05 dmax=0.12: fitness 0.922 rmse 0.0400
+[   643s]   global RANSAC fitness 0.944 rmse 0.190
+[   643s]   ICP v=0.3 dmax=2.0: fitness 0.965 rmse 0.2632
+[   644s]   ICP v=0.3 dmax=0.8: fitness 0.939 rmse 0.1563
+[   658s]   ICP v=0.1 dmax=0.3: fitness 0.943 rmse 0.0575
+[   677s]   ICP v=0.05 dmax=0.12: fitness 0.901 rmse 0.0394
+[   812s]   global RANSAC fitness 0.970 rmse 0.188
+[   812s]   ICP v=0.3 dmax=2.0: fitness 0.983 rmse 0.2175
+[   812s]   ICP v=0.3 dmax=0.8: fitness 0.969 rmse 0.1394
+[   829s]   ICP v=0.1 dmax=0.3: fitness 0.977 rmse 0.0510
+[   846s]   ICP v=0.05 dmax=0.12: fitness 0.955 rmse 0.0404
+[   853s] fitted control (cc02)
+[  1434s]   global RANSAC fitness 0.951 rmse 0.193
+[  1435s]   ICP v=0.3 dmax=2.0: fitness 0.972 rmse 0.2670
+[  1435s]   ICP v=0.3 dmax=0.8: fitness 0.947 rmse 0.1634
+[  1452s]   ICP v=0.1 dmax=0.3: fitness 0.945 rmse 0.0572
+[  1477s]   ICP v=0.05 dmax=0.12: fitness 0.913 rmse 0.0383
+[  2612s] {"cc02_accepted": {"median": 0.028499672868969334, "p90": 0.043631633243797145, "inlier10": 0.959}, "cc01_old": {"median": 4.892106857136241, "p90": 8.260055368246086, "inlier10": 0.004875}, "cc01_recovered": {"median": 0.03041176423833779, "p90": 0.048829351550071336, "inlier10": 0.965875}} {"dtrans_m": 0.007860960790992761, "drot_deg": 0.01244000408487215, "ransac_A_to_final_A": [0.10280268265112902, 0.12761569327453368], "ransac_B_to_final_B": [0.09361229059114337, 0.21550985039621323], "T_A": [[0.514852596229868, -0.8572787190726818, -4.4502433900632765e-05, -24.536494297720434], [0.857278596866098, 0.5148524936005571, 0.0005631949783649617, 19.896478484356322], [-0.0004599028805757423, -0.00032811338088634123, 0.9999998404154625, 4.890567386406772], [0.0, 0.0, 0.0, 1.0]], "T_B": [[0.5148256240188078, -0.8572949149571024, -7.511551555494056e-05, -24.53733190680779], [0.8572946893710643, 0.5148254205716575, 0.000775828193899541, 19.89705905530675], [-0.0006264421886234051, -0.0004638123666303191, 0.9999996962240904, 4.8827727694857295], [0.0, 0.0, 0.0, 1.0]], "crossfit_median_m": {"halfB_scans_with_T_A": 0.03189658965310275, "halfA_scans_with_T_B": 0.029476777174488496, "halfB_scans_with_T_fix": 0.031821244111633576, "halfA_scans_with_T_fix": 0.029053816191608187}} {"cc02_median_m": 0.06207732703123317, "cc02_median_deg": 0.0769567210294009, "cc01_median_m": 0.053893344138184494, "cc01_median_deg": 0.06752576304383703, "cc02_p90_m": 0.12368762583554074, "cc01_p90_m": 0.12538397527564368} {"R1": true, "R2": true, "R3": true}
+[  2613s] recovered trajectory written
