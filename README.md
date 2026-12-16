@@ -3,7 +3,7 @@
 **Live page with the video and figures: https://armanasq.github.io/oxford-spires-cc01-ground-truth/**
 
 The full investigation, from reproducing the error to testing the fix, with the commands for each step, is in
-[INVESTIGATION.md](INVESTIGATION.md).
+[INVESTIGATION.md](INVESTIGATION.md), also as a [web page](https://armanasq.github.io/oxford-spires-cc01-ground-truth/investigation.html).
 
 [![LiDAR scans placed by the withdrawn (left) and the recovered (right) ground truth](docs/media/preview.gif)](https://armanasq.github.io/oxford-spires-cc01-ground-truth/media/cc01_withdrawn_vs_recovered.mp4)
 

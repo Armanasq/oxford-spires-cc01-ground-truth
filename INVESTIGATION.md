@@ -537,6 +537,7 @@ python recover_gt.py --every 5                # sections 3.1, 4 and R1-R3 (~45 m
 python verify_fix.py                          # V1-V4, V1h (~9 min)
 python make_media.py --audit <lidar-ground-truth-audit>/results   # figures, video, fig1_stats.json
 python investigation_figs.py                  # the two figures made for this document
+python build_pages.py                         # docs/investigation.html, the web copy of this file (needs pandoc)
 ```
 
 `smoke_test.py` must pass before a full run. Its criteria are listed in its docstring, and all but two have a known
