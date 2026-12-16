@@ -1,0 +1,50 @@
+{
+ "scan_stamps": {
+  "cc01": {
+   "exact_sample": 717,
+   "none_within_0p5ms": 121,
+   "scans": 839
+  },
+  "cc02": {
+   "exact_sample": 583,
+   "none_within_0p5ms": 0,
+   "scans": 583
+  }
+ },
+ "fixed_point_xy_m": [
+  -29.847696185046523,
+  -11.730370824581572
+ ],
+ "two_sin_half_yaw": 0.9850416643081424,
+ "pose_displacement_m": {
+  "min": 4.991493754440128,
+  "median": 38.24976693116154,
+  "max": 74.40162670236086
+ },
+ "start_offset_to_cc02_m": 1.3331807346642985,
+ "heights": {
+  "cc01_poses_beyond_0p5m_of_cc02_path": 0.8207612895053518,
+  "median_z_recovered_near": 1.3407725685,
+  "median_z_recovered_elsewhere": 0.706853438,
+  "same_place_dz_median_m": -0.009236610727849981,
+  "same_place_dz_p5_p95_m": [
+   -0.04816355406128241,
+   0.02816522127986444
+  ],
+  "start_z_difference_m": 4.905836395993352
+ },
+ "quarter_durations_s": {
+  "quarters": [
+   195.6,
+   203.0,
+   202.6,
+   186.5
+  ],
+  "control_quarters": [
+   126.9,
+   115.1,
+   168.6,
+   142.8
+  ]
+ }
+}
